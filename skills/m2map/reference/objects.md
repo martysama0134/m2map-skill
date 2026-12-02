@@ -42,13 +42,17 @@ in *what the files point at*, not in the files.
   `warp` (`sound/ambience/warp_test.mp3`, 0.5) and `waterfall` (`sound/ambience/waterfall.wav`,
   0.3). Neither is placed in any map in the corpus.
 
-### `shadowflag = 0` means "thin or see-through"
+### `shadowflag = 0`: shipped on thin or see-through props
 
-All 28 are geometry a blob shadow would smear: 10 chains (`5st_chain_001..008`,
+What the flag DOES: it only decides whether the object is drawn into the terrain shadow map the WorldEditor bakes
+(`CAreaAccessor::RenderToShadowMap`, the map's static shadows). The client loads it into a list it never draws
+(`m_ShadowThingCloneInstaceVector`, `GameLib/Area.cpp`): at runtime it changes nothing. So `0` = "no baked shadow on
+the terrain under this object". Which props ship with `0`: all 28 are geometry whose baked shadow would be a smear: 10 chains (`5st_chain_001..008`,
 `flame_chain_001..008`), 3 fences (`5st_fence_002..004`), 3 `rock_pillar`, `ice_pillar_s05`,
 `icicle_up_05`, `cliff_wall_up`, 3 `treasure_hunt_rock`, `treasure_hunt_cave_01`, `boss_d_gate_01`,
 `ep-007-itemshop`. **20 of the 28 also have no `.mdatr`** — decorative and non-colliding. Rule of
-thumb: set `shadowflag 0` iff the mesh is thin or alpha-cut.
+thumb: set `shadowflag 0` iff the mesh is thin or alpha-cut (its baked terrain shadow would be wrong); re-bake the
+map's shadows in the editor after changing it.
 
 ---
 
@@ -417,7 +421,9 @@ machine but the author's:
 
 Buildings and DungeonBlocks derive a `.mdatr` from the model path by swapping the extension.
 Of 1 929 expected: **1 484 present, 445 missing**. Of those 445, **298 have a model that *does*
-exist** — a real mesh with no collision data, so the player walks straight through it. Worst
+exist** — a real mesh with no collision data: the server lets players through (its collision is `attr.atr`
+only) and the client, in WorldEditorRemix-based clients, falls back to a coarse box from the bounding box
+(`DummyCollisionOBB`) except for paths with `/dungeon/`, which get nothing - walk-through. Worst
 offenders: `devils_dragon_island` 111, `dawnmistwood_dungeon` 63, `flame_dungeon` 22,
 `otherworld` 16, `temple` 13, `mists_of_island` 12, `secretdungeon` 11.
 

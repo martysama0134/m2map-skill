@@ -611,7 +611,7 @@
    "id": "M2MAP-PRP-001",
    "severity": "major",
    "scope": "external",
-   "symptom": "A building renders but has no collision — the player walks straight through it.",
+   "symptom": "A building renders but has no collision on the server (server_attr comes from attr.atr only); client-side it gets a coarse automatic box from its bounding box in WorldEditorRemix-based clients, or nothing for /dungeon/ objects.",
    "checks": "The .mdatr collision mesh derived from a Building/DungeonBlock property exists.",
    "reads": [
     "property/**/*.prb",

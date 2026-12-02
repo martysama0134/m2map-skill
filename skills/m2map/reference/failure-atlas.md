@@ -372,11 +372,11 @@ Read the paint values and it is immediate — bit 0 already carries the real col
 
 #### D3 — Object visible but has no collision on the server · `M2MAP-PRP-001` · MAJOR
 
-**Cause.** A `Building`/`DungeonBlock` property's collision mesh is the `.gr2` path with the extension swapped to `.mdatr`. If that file doesn't exist, the object renders but nothing derives collision from it.
+**Cause.** A `Building`/`DungeonBlock` property's collision mesh is the `.gr2` path with the extension swapped to `.mdatr`. The SERVER never reads `.mdatr`: its collision is `server_attr` (from `attr.atr`) only. On the CLIENT a missing `.mdatr` depends on the object: clients built on the WorldEditorRemix / asf GameLib give a Building with no `.mdatr` an automatic OBB from its bounding box (`GameLib/Area.cpp`, `DummyCollisionOBB`) unless its path contains `/dungeon/`; dungeon objects get nothing. So a building without `.mdatr` blocks the player client-side with a coarse box (doorways and arches closed, nothing walkable on top), a dungeon block / `/dungeon/` object is walk-through, and on the server both are walkable unless attr bytes say otherwise.
 
 **Detection.** For every `.prb`/`.prd` in the property DB, read `BuildingFile`/`DungeonBlockFile`, map `d:\ymir work\...` → the extracted art root, and test that `<same path>.mdatr` exists.
 
-**Corpus.** **183 of 400 sampled `.prb` files have no `.mdatr` on disk** (e.g. `D:\ymir work\zone\12temple\12t_12statue_01.mdatr`). Nearly half the building catalogue carries no derived collision — which is why official maps paint the `0xC0`-family bytes into `attr.atr` by hand instead of relying on object collision. **A generator that places buildings and expects collision to appear by itself will produce walk-through buildings.** Paint the attr bytes.
+**Corpus.** **183 of 400 sampled `.prb` files have no `.mdatr` on disk** (e.g. `D:\ymir work\zone\12temple\12t_12statue_01.mdatr`). Nearly half the building catalogue carries no derived collision — which is why official maps paint the `0xC0`-family bytes into `attr.atr` by hand instead of relying on object collision. **A generator that places buildings and expects collision to appear by itself will produce buildings the server lets players walk through** (and, client-side, either a coarse bounding box or - for `/dungeon/` objects - nothing). Paint the attr bytes.
 
 ---
 
