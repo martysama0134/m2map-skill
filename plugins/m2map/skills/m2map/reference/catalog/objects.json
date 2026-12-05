@@ -62,7 +62,7 @@
   "never_placed_in_corpus": 428,
   "corpus_crc_resolution": "1684 distinct CRCs are referenced by the 142-map corpus; 1684/1684 (100%) resolve against this catalog. Zero dangling references.",
   "tree_constants": "treesize is 1000.000000 on ALL 85 Trees and treevariance is 0.000000 on ALL 85. Neither key carries information in shipped data - they are required-but-constant. Emit exactly those two literals on any new Tree.",
-  "shadowflag_semantics": "The 28 shadowflag=0 Buildings are all thin or alpha-cut geometry that a blob shadow would smear: 10 chain props (5st_chain_001..008, flame_chain_001..008), 3 fences (5st_fence_002..004), 3 rock_pillar, ice_pillar_s05, icicle_up_05, cliff_wall_up, 3 treasure_hunt_rock, treasure_hunt_cave_01, boss_d_gate_01, ep-007-itemshop. 20 of the 28 also have NO .mdatr, i.e. they are decorative and non-colliding. Rule of thumb: shadowflag=0 iff the mesh is thin/see-through."
+  "shadowflag_semantics": "Effect: only whether the WorldEditor draws the object into the terrain shadow map it bakes (CAreaAccessor::RenderToShadowMap); the client never draws that list. The 28 shadowflag=0 Buildings are all thin or alpha-cut geometry whose baked shadow would smear: 10 chain props (5st_chain_001..008, flame_chain_001..008), 3 fences (5st_fence_002..004), 3 rock_pillar, ice_pillar_s05, icicle_up_05, cliff_wall_up, 3 treasure_hunt_rock, treasure_hunt_cave_01, boss_d_gate_01, ep-007-itemshop. 20 of the 28 also have NO .mdatr, i.e. they are decorative and non-colliding. Rule of thumb: shadowflag=0 iff the mesh is thin/see-through."
  },
  "isattributedata": {
   "present_on": 152,
