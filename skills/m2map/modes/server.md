@@ -37,6 +37,14 @@ what density. It does not own mob definitions, drop tables or quest wiring; that
 is the `m2dev` skill's territory. If the user needs a new mob vnum, say so and
 point there rather than inventing an entry.
 
+## Reusing a map index for a new dungeon
+
+Before giving a new dungeon an existing map's index (or making instances of it), grep the server sources for C++ that
+owns that index: dungeon managers, `IsXxxMap(index)` helpers, `switch (mapIndex)` blocks, login / logout hooks that
+look at the index or at `index * 10000 + n` instances. One that does (a guild / dragon lair manager attaching every
+instance of its map) runs instead of the quest dungeon. Copy the map under a new index instead (new folder, `index`
+line, client atlas entry, a core that hosts it).
+
 ## Verify
 
 - every spawn zone lies on walkable ground

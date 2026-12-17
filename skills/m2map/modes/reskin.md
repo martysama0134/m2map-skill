@@ -40,6 +40,30 @@ Rules:
   say so, or keep it and say so. Do not substitute something unrelated.
 - **Never invent a CRC** (rule 2).
 
+## Option B: the same props, recoloured in place
+
+When the brief is "this map, other colours" (a themed copy of a dungeon: same layout, same props, blue instead of red),
+do not swap families: recolour the props themselves.
+
+1. **List the props the map uses** with their kind: buildings are `.prb`, **effect props are `.pre`** (same `YPRT`
+   header, an `effectfile` line instead of `buildingfile`) - a lister that only reads `.prb` reports the fires / auras
+   as missing. Count placements per CRC across every sector's `areadata.txt`.
+2. **Recolour the textures** of each model into a new folder (the shipped ones stay untouched: other maps use them).
+3. **Re-export each gr2** with the new texture paths into a new folder (m2blender: set `gr2_texture_path` on every
+   material; copy the `.mdatr` the client resolves by pack priority, not the one beside the source file).
+   Effect props: copy the `.mse` (and its textures) recoloured.
+4. **New property files**: a copy of the original with the new `buildingfile` / `effectfile`, a new `propertyname`
+   and a **new unique CRC**. The client reads the CRC from line 2 of the file (no formula): pick a number unused by
+   every `.prb` / `.pre` in the property pack and in `property/reserve`, and check it. This is not "inventing a CRC"
+   (rule 2): the CRC is new because the property file is new, and both ship together.
+5. **Swap the CRCs** in every sector's `areadata.txt` (old -> new, position / rotation / height untouched).
+6. **Ship the property pack.** The client loads properties only from the `property` pack (one pass at start): a new
+   property file in a loose art / hot-reload folder is never read. Repack `property` and put it in the patch, with the
+   pack holding the models.
+
+Keep the generator as a script (mapping old CRC -> new CRC, recolour parameters) so the map can be rebuilt after a
+change upstream.
+
 ## Texture remap by role
 
 Do not map texture-to-texture by index. Map by **role**: the source's `base`
